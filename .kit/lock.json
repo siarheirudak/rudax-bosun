@@ -1,0 +1,21 @@
+{
+  "kit": {
+    "name": "cursor-dev-kit",
+    "version": "0.2.0"
+  },
+  "files": {
+    ".cursor/agents/architect.md": "89b7f234545d68e93acab10eb860d18ef53235c74058d9f112135a9c006aa94c",
+    ".cursor/agents/auditor.md": "79dd2869aad059aa9f970bdc679f77a5251be57b17fafa4e7d7959f29f52d6fe",
+    ".cursor/agents/ci-runner.md": "5b4459459f587f4f410e15bb260c23e18a616f08566f1d9b58b7fce7c0dffe13",
+    ".cursor/agents/code-reviewer.md": "75e51fe4d65330fa6b4cf4a02aeb723ef9ce169ab9e06022c8ab02f80127b282",
+    ".cursor/agents/developer.md": "f4dd9edc953555e7dae6ce3fff0ee791e54afe5090ef42f58736a44d186e4a08",
+    ".cursor/agents/security.md": "b0cfa59032f74861ef71a2703930d38f84c592eb908f0ddcb51665610c1de333",
+    ".cursor/agents/test-reviewer.md": "4298e5b1f8f38719739d63d5064cdf8c74136bb0f7824328e81d480d757213e9",
+    ".cursor/agents/tester.md": "72f2262bebd5dd232523ec700a905c1246723319ac98526497a99919821bdcb4",
+    ".cursor/rules/pipeline.mdc": "f9f3e77384d09ee88aca10b213ba056aadb746b3fed0bdba5ee5c72c273bd454",
+    ".cursor/skills/conductor/SKILL.md": "e3b129853e82e150ef3006a2510d2bda156e61ff1eeaec40c2de435788e4955e",
+    ".github/pull_request_template.md": "046294a61866ff948034bf4fccb0565b218714c30ff31de10ac5d2f3626908f9",
+    "scripts/kit/security-scan.mjs": "d13f16ae0ec337a79a331081d83f527ee34388eccc932c862342539c9c6a56cc",
+    "scripts/kit/tracker.mjs": "156f3e24b963f5ca609d21b3b16fd6dcde14de4e0d1dd8c1d7264469ff1febe6"
+  }
+}
