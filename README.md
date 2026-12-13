@@ -9,7 +9,6 @@ tasks to per-project [Pi](https://github.com/earendil-works/pi) agents
 requirements, the working plan, the decision log, and architecture
 decisions. Application code has not been written yet.
 
-The GitHub repository has not been created yet.
 
 ## What it is
 
@@ -42,6 +41,7 @@ contract.
 
 - [PWA requirements](docs/requirements/pwa-requirements.md) — installability,
   mobile UX, acceptance metrics, and recovery (including a full reset)
+- [MVP PRD](docs/prd-mvp.md) — approved scope and success criteria for the MVP
 - [Plan](docs/plan.md) — phases, question queue, and work so far
 - [Decision log](docs/decisions.md) — dated working decisions
 - [Architecture decision records](docs/adr/) — significant decisions, Nygard style

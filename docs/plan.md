@@ -1,6 +1,6 @@
 # rudax-bosun: plan
 
-Status: **Phase 0, foundation** (settling basics one question at a time). Updated 2026-12-06.
+Status: **Phase 0, foundation** (all queue questions settled; MVP defined in [prd-mvp.md](prd-mvp.md)). Updated 2026-12-13.
 Rules: quality over speed; one question at a time; English everywhere; every decision goes to [decisions.md](decisions.md).
 
 ## Phases
@@ -34,9 +34,14 @@ Rules: quality over speed; one question at a time; English everywhere; every dec
 2b. ~~GitHub host~~ decided: the owner's GitHub profile (D14)
 3. ~~Repo cleanup~~ decided: drop contributor scaffolding, Apache-2.0, re-init history (D15, D16)
 4. ~~Test phones~~ decided: iPhone 13 mini iOS 27.x, Galaxy A17 Android 16, Mac for Web Inspector (D18)
-4b. Cloud-agent route: the owner creates the GitHub repo and grants the bot account write access; cloud agents use their configured GitHub connection; repo guard rules (bot-only commits and PRs, no merge or approve) -- decided (D19); the owner sets up the repo later
-4c. Context pack for cloud agents: root `AGENTS.md` index (points agents to the right docs; not the app's intent router), UX quality bar and responsiveness techniques, architecture, testing rules  <- current
-5. Hosting: domain + Cloudflare named tunnel, or VPS + Caddy
-6. Models for Fast / Normal / Deep and the default for `general`
-7. Does Full reset sign the device out? (proposal: yes)
+4b. ~~Cloud-agent route~~ decided (D19): GitHub repo created; bot-only commits and PRs, the owner reviews and merges. Process for feature vs minimal edits: D26
+4c. ~~Context pack for cloud agents~~ decided: root `AGENTS.md` index, UX quality bar, architecture and requirements are in the repo with `cursor-dev-kit` v0.2.0
+5. ~~Hosting~~ for the MVP: gateway on the Mac via Tailscale Serve, dev-only (D23). Production hosting (domain + Cloudflare named tunnel, or VPS + Caddy) stays open until production
+6. ~~Models for Fast / Normal / Deep~~ direction decided (D24): official Grok / Cursor API or SDK, Grok 4.7/4.8 medium reasoning default candidate, OpenRouter later; exact wiring verified in an early setup task
+7. ~~Does Full reset sign the device out?~~ decided: yes (D25)
 8. ~~Security contact email~~ decided: no SECURITY.md for now (D15); revisit before first public release
+
+## MVP
+
+- 2026-12-13 MVP scope approved in [prd-mvp.md](prd-mvp.md) (D20-D28).
+- Next step: run `/prd-decompose` on [prd-mvp.md](prd-mvp.md) to produce the MVP task breakdown (for example `docs/tasks-mvp.md`), then implement the tasks through the conductor.
