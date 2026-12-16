@@ -1,0 +1,26 @@
+name: kit
+on: pull_request
+jobs:
+  kit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/kit/tracker.mjs check
+      # gate --auto needs exactly one changed docs/tasks/<T>/task.md and Role: trailers.
+      # Direct non-conductor PRs (small docs/text edits) have neither, so the gate
+      # runs only when the PR changes a task file. The integrity check above runs on every PR.
+      - name: Gate conductor task PRs
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if git diff --name-only "$BASE_SHA...HEAD" | grep -Eq '^docs/tasks/[^/]+/task\.md$'; then
+            node scripts/kit/tracker.mjs gate --auto --no-evidence
+          else
+            echo "No docs/tasks/<T>/task.md changed: non-conductor PR, gate skipped."
+          fi
