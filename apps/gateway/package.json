@@ -11,11 +11,15 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/main.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
   "dependencies": {
-    "better-sqlite3": "13.2.0"
+    "@hono/node-server": "2.1.13",
+    "@rudax-bosun/protocol": "workspace:*",
+    "better-sqlite3": "13.2.0",
+    "hono": "4.13.27"
   },
   "devDependencies": {
     "@types/better-sqlite3": "9.6.0",
