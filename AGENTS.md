@@ -1,7 +1,8 @@
 # AGENTS.md — rudax-bosun
 
 Mobile-first installable PWA + self-hosted gateway that routes chat tasks to
-per-project Pi agents. Status: foundation phase, no application code yet.
+per-project Pi agents. Status: foundation phase; the pnpm monorepo scaffold
+and quality toolchain are in place, with no application feature behaviour yet.
 
 This file is an index. It holds rules and pointers, not payload. Read only
 the files your task needs (aim for under ~8k tokens of docs per task).
@@ -51,10 +52,10 @@ them by hand. This file belongs to the project; the kit never changes it.
 
 Commands the kit's `ci-runner` executes. Update each line as tooling lands in Phase 1.
 
-- test: none
-- lint: none
-- typecheck: none
-- build: none
+- test: pnpm test
+- lint: pnpm lint
+- typecheck: pnpm typecheck
+- build: pnpm build
 
 ## Commits
 
