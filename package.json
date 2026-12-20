@@ -10,7 +10,7 @@
   "scripts": {
     "lint": "biome check .",
     "typecheck": "tsc --noEmit -p tsconfig.json && pnpm -r --if-present typecheck",
-    "test": "vitest run",
+    "test": "pnpm --filter @rudax-bosun/protocol build && vitest run",
     "build": "pnpm -r --if-present build",
     "test:e2e": "playwright test"
   },
