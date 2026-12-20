@@ -44,4 +44,4 @@ Rules: quality over speed; one question at a time; English everywhere; every dec
 ## MVP
 
 - 2026-12-13 MVP scope approved in [prd-mvp.md](prd-mvp.md) (D20-D28).
-- Next step: run `/prd-decompose` on [prd-mvp.md](prd-mvp.md) to produce the MVP task breakdown (for example `docs/tasks-mvp.md`), then implement the tasks through the conductor.
+- Next step: run `/prd-decompose` on [prd-mvp.md](prd-mvp.md) to produce the MVP task breakdown as `docs/tasks/<T>/brief.md` files, then implement the tasks through the conductor.

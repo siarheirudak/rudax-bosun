@@ -119,11 +119,13 @@ retry on `online`, `visibilitychange`, and backoff. No Background Sync
 ## Task lifecycle
 
 Each task carries a reasoning profile **Fast / Normal / Deep** ([D3](decisions.md)).
-Concrete models and the default for `general` are an open question
-([plan.md](plan.md) item 6). Until that is decided, do not hard-code provider
-model IDs. Research suggested a gateway-side profile map (not in git) of the
-form Fast → thinking `off`, Normal → `medium`, Deep → `high`; treat that
-shape as a starting point, not a model choice.
+The models direction is settled ([D24](decisions.md), [prd-mvp.md](prd-mvp.md) §4.3):
+use the official Grok / Cursor API or SDK; Grok 4.7 or 4.8 with medium
+reasoning is the default candidate; OpenRouter is deferred as
+secondary/fallback. Exact provider wiring, model IDs and the Fast / Normal /
+Deep mapping are verified against current official docs and terms of service
+before any model ID is committed. Until that verification, do not hard-code
+provider model IDs.
 
 The PWA never sees Pi events. For every task the worker must run this
 sequence, **awaiting each RPC response by `id`** (commands are asynchronous
@@ -174,12 +176,15 @@ Four layers ([D5](decisions.md)); UX and copy in the
 [requirements §7](requirements/pwa-requirements.md):
 
 1. **In-app:** Reload app (soft: update SW, clear Cache Storage, reload, keep
-   the session) and Full reset (wipe origin storage, clean first load).
-2. **`/reset`:** static page, not handled by the SW, no App Shell.
+   the session) and Full reset (wipe origin storage, sign the device out,
+   clean first load).
+2. **`/reset`:** static page, not handled by the SW, no App Shell. Same wipe
+   and sign-out as Full reset.
 3. **Boot watchdog:** inline in `index.html`; if boot fails, link to `/reset`.
 4. **Server kill switch:** operator-only, takes effect on the next launch.
 
-Whether Full reset also signs the device out is still open (plan item 7).
+Full reset signs the device out ([D25](decisions.md)). Reload app keeps the
+session. `/reset` performs the same wipe and sign-out.
 
 ## Auth
 
@@ -208,13 +213,17 @@ GET SSE until the connection closes (cloudflared issue #1449, open);
 do not use them. A Cloudflare idle timeout of about 100 s is why the 15 s
 heartbeat exists.
 
-The hosting choice is still open ([plan.md](plan.md) item 5). The two
-candidates are:
+MVP development hosting is settled ([D23](decisions.md), [prd-mvp.md](prd-mvp.md) §2.3):
+the gateway runs on the owner's Mac and is exposed over HTTPS via Tailscale
+Serve (`https://<machine>.<tailnet>.ts.net`). This setup is dev-only.
+Production hosting ([plan.md](plan.md) item 5) stays open until production.
+The production candidates remain:
 
 1. A domain plus a Cloudflare **named** tunnel.
 2. A VPS plus Caddy.
 
-Do not pick a third option in code or docs until that item is decided.
+Do not pick a production hosting target in code or docs until that item is
+decided.
 
 ## Invariants
 
@@ -236,16 +245,28 @@ Agents must not break these:
    No bearer tokens in JS, no magic-link or popup sign-in.
 9. The PWA and gateway stay same-origin. SSE is fetched, never `EventSource`,
    and must not be buffered by a proxy or tunnel.
-10. Do not invent concrete Fast / Normal / Deep models, a hosting target, or
-    Full-reset sign-out behaviour until plan items 5, 6, and 7 are decided.
+10. Do not invent concrete Fast / Normal / Deep model IDs ([D24](decisions.md)
+    records the direction; exact IDs are verified before they are committed)
+    or a production hosting target ([D23](decisions.md); production hosting
+    stays open until production). Full reset signs the device out
+    ([D25](decisions.md)).
 
 ## Open questions
 
-See the queue in [plan.md](plan.md):
+See the queue in [plan.md](plan.md) and the settled MVP decisions in
+[decisions.md](decisions.md) (D20–D28) and [prd-mvp.md](prd-mvp.md):
 
-- **Item 5** — hosting: domain + Cloudflare named tunnel, or VPS + Caddy.
-- **Item 6** — models for Fast / Normal / Deep, and the default for `general`.
-- **Item 7** — does Full reset sign the device out? (proposal: yes)
+- **Item 5** — MVP hosting is decided ([D23](decisions.md)): gateway on the
+  owner's Mac via Tailscale Serve, dev-only. Production hosting (domain +
+  Cloudflare named tunnel, or VPS + Caddy) stays open until production.
+- **Item 6** — models direction is decided ([D24](decisions.md)): official
+  Grok / Cursor API or SDK; Grok 4.7 or 4.8 with medium reasoning is the
+  default candidate; OpenRouter deferred. Exact provider wiring, model IDs
+  and Fast / Normal / Deep mapping are verified before any model ID is
+  committed.
+- **Item 7** — decided ([D25](decisions.md)): Full reset signs the device
+  out. Reload app keeps the session. `/reset` performs the same wipe and
+  sign-out.
 
 Also decide at setup, in an ADR, not by silent invention: SQLite driver
 (`node:sqlite` vs `better-sqlite3`), and schema library (valibot vs zod).
