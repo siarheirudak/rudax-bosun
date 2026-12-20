@@ -62,6 +62,22 @@ pnpm build
 pnpm test:e2e
 ```
 
+### Local gateway
+
+Build the PWA and start the gateway on one origin:
+
+```bash
+pnpm build
+pnpm --filter @rudax-bosun/gateway start
+```
+
+The start command listens on HTTP at `127.0.0.1:8787` unless `HOST` or
+`PORT` is set. It serves the built PWA from `apps/pwa/dist` and opens the
+SQLite file at `BOSUN_DB_PATH` or `var/bosun.sqlite`.
+
+This origin can later be published as `https://<machine>.<tailnet>.ts.net`
+with Tailscale Serve. This task does not configure Tailscale.
+
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
 
 ## License
