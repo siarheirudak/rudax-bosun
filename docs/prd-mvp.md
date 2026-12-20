@@ -267,8 +267,8 @@ tests still use 375 and the A17 width.
 ## 7. Task breakdown
 
 Task decomposition is **not** part of this PRD. It is generated separately by
-the architect with the `/prd-decompose` workflow (for example as
-`docs/tasks-mvp.md`) and approved by Sergei before implementation starts.
+the architect with the `/prd-decompose` workflow as `docs/tasks/<T>/brief.md`
+files and approved by Sergei before implementation starts.
 
 ## 8. Risks and open points
 

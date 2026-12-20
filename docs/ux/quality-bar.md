@@ -131,20 +131,20 @@ has its own storage and no URL bar, so recovery must work from inside the app.
    - **Full reset** — after explicit confirmation that this cannot be undone
      on the device: unregister service workers, clear caches, delete this
      origin's IndexedDB and other origin storage, then a clean first-load
-     paint. Confirmation copy must say the user may need to sign in again.
-     Server-side data is not deleted.
+     paint. Full reset signs the device out; confirmation copy must say the
+     device will be signed out. Server-side data is not deleted.
 2. **`/reset`** — static, not handled by the service worker, no App Shell.
-   Document the URL in Settings. Same wipe as Full reset, then "Done, open
-   app".
+   Document the URL in Settings. Same wipe and sign-out as Full reset, then
+   "Done, open app".
 3. **Boot watchdog** — inline in `index.html` (no imports). If the app does
    not boot within 8 s, or crashes twice in a row, show "The app failed to
    start. Retry / Reset app" linking to `/reset`.
 4. **Server kill switch** — operator-only, for a broken release. Not a
    Settings control. Takes effect on the next launch.
 
-Whether Full reset signs the device out is still open
-([plan.md](../plan.md) item 7; proposal: yes for Full reset, no for Reload).
-Do not hard-code the opposite in UI copy until it is decided.
+Full reset signs the device out ([D25](../decisions.md)). Reload app keeps
+the session. `/reset` performs the same wipe and sign-out. Confirmation copy
+must say the device will be signed out ([prd-mvp.md](../prd-mvp.md) §4.4).
 
 Automatic reloads go through one guarded helper (cap: two in five minutes,
 then the reset panel). Never `skipWaiting()` automatically on a normal

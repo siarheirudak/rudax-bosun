@@ -29,9 +29,11 @@ the files your task needs (aim for under ~8k tokens of docs per task).
 |---|---|
 | Anything | This file, then your task brief |
 | Product scope, UX requirements, recovery / full reset | [docs/requirements/pwa-requirements.md](docs/requirements/pwa-requirements.md) |
+| MVP scope, acceptance, and technical delta | [docs/prd-mvp.md](docs/prd-mvp.md) |
 | System model, stack, protocol, invariants | [docs/architecture.md](docs/architecture.md) |
 | Why something is the way it is | [docs/decisions.md](docs/decisions.md), [docs/adr/](docs/adr/) |
 | Phase and order of work | [docs/plan.md](docs/plan.md) |
+| Task briefs and specs | [docs/tasks/](docs/tasks/) (`docs/tasks/<T>/brief.md`, `docs/tasks/<T>/task.md`) |
 | Screens and visual design | [docs/design/README.md](docs/design/README.md) |
 | Any UI change: budgets, interaction, layout, iOS/Android pitfalls, definition of done | [docs/ux/quality-bar.md](docs/ux/quality-bar.md) |
 

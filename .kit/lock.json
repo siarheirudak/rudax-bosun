@@ -1,21 +1,22 @@
 {
   "kit": {
     "name": "cursor-dev-kit",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "files": {
-    ".cursor/agents/architect.md": "89b7f234545d68e93acab10eb860d18ef53235c74058d9f112135a9c006aa94c",
-    ".cursor/agents/auditor.md": "79dd2869aad059aa9f970bdc679f77a5251be57b17fafa4e7d7959f29f52d6fe",
-    ".cursor/agents/ci-runner.md": "5b4459459f587f4f410e15bb260c23e18a616f08566f1d9b58b7fce7c0dffe13",
-    ".cursor/agents/code-reviewer.md": "75e51fe4d65330fa6b4cf4a02aeb723ef9ce169ab9e06022c8ab02f80127b282",
-    ".cursor/agents/developer.md": "f4dd9edc953555e7dae6ce3fff0ee791e54afe5090ef42f58736a44d186e4a08",
-    ".cursor/agents/security.md": "b0cfa59032f74861ef71a2703930d38f84c592eb908f0ddcb51665610c1de333",
-    ".cursor/agents/test-reviewer.md": "4298e5b1f8f38719739d63d5064cdf8c74136bb0f7824328e81d480d757213e9",
-    ".cursor/agents/tester.md": "72f2262bebd5dd232523ec700a905c1246723319ac98526497a99919821bdcb4",
-    ".cursor/rules/pipeline.mdc": "f9f3e77384d09ee88aca10b213ba056aadb746b3fed0bdba5ee5c72c273bd454",
-    ".cursor/skills/conductor/SKILL.md": "e3b129853e82e150ef3006a2510d2bda156e61ff1eeaec40c2de435788e4955e",
-    ".github/pull_request_template.md": "046294a61866ff948034bf4fccb0565b218714c30ff31de10ac5d2f3626908f9",
-    "scripts/kit/security-scan.mjs": "d13f16ae0ec337a79a331081d83f527ee34388eccc932c862342539c9c6a56cc",
-    "scripts/kit/tracker.mjs": "156f3e24b963f5ca609d21b3b16fd6dcde14de4e0d1dd8c1d7264469ff1febe6"
+    ".cursor/agents/architect.md": "3069503ce50d12a2f5695b7e1c48796f21ce5370c2c0c4dfd3dd22df30d2cf56",
+    ".cursor/agents/auditor.md": "a17b8a094c99f9ddad7600ded8943e9d5e3ca0ff9496af64ac2c645ad8107e50",
+    ".cursor/agents/ci-runner.md": "c629db9a41dad03859bc25d73466992bac700d7aee4906ebcc609f52f7d8f9b8",
+    ".cursor/agents/code-reviewer.md": "020682036c4d65520e79dc7de02f847d7979a1813c15ba7a2a53949e553178a6",
+    ".cursor/agents/developer.md": "3170bd41afb82a96fc182294715fa41e5f73da9e21c1e04a1cdedea7cbf8eaa2",
+    ".cursor/agents/security.md": "f171204964d6f9e5660e03479fe86c11a562b08b62599b6c39a89be47c3c3d82",
+    ".cursor/agents/test-reviewer.md": "7dfeb75f8097f0bf579ec3e6964a9d9e9c24ca5ddd845aa1c8ffa2cc9e252226",
+    ".cursor/agents/tester.md": "8f0ccec609be665fe04110f3dfc3d471f52267f923eb3beb89da6bbcaadaff3a",
+    ".cursor/rules/pipeline.mdc": "9fc669037ca1c4b10a1097238ea6ee2e2c5cedd9e31ead3aa3d856f9a35eb80c",
+    ".cursor/skills/conductor/SKILL.md": "4b6829f014f5377244adb0ef3c6dd28db557b5c32f979958295a415c0ef0a884",
+    ".cursor/skills/prd-decompose/SKILL.md": "5208caa04f32f8b03477ce5ede72c8428e859ea7c15993c37faaf6cde7f67572",
+    ".github/pull_request_template.md": "39a2d182b5f91618bf9f6c31c27feed7e5629e8d783693568df70285b9dd2989",
+    "scripts/kit/security-scan.mjs": "0777b0ee166ba40009b749a54333598a5046b0ed4d3b15d79355cbd94af48229",
+    "scripts/kit/tracker.mjs": "a9f9d8b3f1e3b9f6eaebdb8a4640b23df0ce2844d2378e317cb774d0dfa609cf"
   }
 }
