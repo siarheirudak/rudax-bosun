@@ -5,9 +5,9 @@ gateway. A bosun relays orders from the bridge to the crew: one chat routes
 tasks to per-project [Pi](https://github.com/earendil-works/pi) agents
 (`pi --mode rpc`).
 
-**Status:** pre-alpha / foundation phase. This repository holds product
-requirements, the working plan, the decision log, and architecture
-decisions. Application code has not been written yet.
+**Status:** pre-alpha / foundation phase. The pnpm monorepo scaffold and
+quality toolchain are in place. Application feature behaviour has not been
+written yet.
 
 
 ## What it is
@@ -49,6 +49,18 @@ contract.
 - [Changelog](CHANGELOG.md)
 
 ## Development
+
+Use Node 24 LTS (see `.nvmrc`) and the pnpm version pinned in
+`package.json`.
+
+```bash
+pnpm install
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+pnpm test:e2e
+```
 
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
 
